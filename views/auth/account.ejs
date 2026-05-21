@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/auth.css" />
+  <title>Account — Permalist</title>
+</head>
+<body class="auth-body">
+
+<div class="auth-wrapper" style="max-width:460px;">
+
+  <div class="auth-brand">
+    <a href="/" style="display:flex;align-items:center;gap:0.6rem;text-decoration:none;color:#000;">
+      <span class="auth-brand-icon">✓</span>
+      <span class="auth-brand-name">Permalist</span>
+    </a>
+  </div>
+
+  <div class="auth-card">
+
+    <!-- Avatar -->
+    <div class="account-avatar">
+      <% if(user.avatar){ %>
+        <img src="<%= user.avatar %>" alt="Avatar" class="avatar-img" />
+      <% } else { %>
+        <div class="avatar-placeholder">
+          <%= user.name ? user.name[0].toUpperCase() : '?' %>
+        </div>
+      <% } %>
+    </div>
+
+    <h1 class="auth-title" style="margin-top:0.75rem;"><%= user.name %></h1>
+    <p class="auth-sub"><%= user.email %></p>
+
+    <span class="auth-badge">
+      <%= user.auth_method === 'google' ? '🔵 Google Account' : '🔑 Email & Password' %>
+    </span>
+
+    <% if(flash){ %>
+      <div class="flash flash-<%= flash.type %>" style="margin-top:1.25rem;"><%= flash.msg %></div>
+    <% } %>
+
+    <!-- Change password (local users only) -->
+    <% if(user.auth_method === 'local'){ %>
+    <div class="account-section">
+      <h2 class="account-section-title">Change Password</h2>
+      <form action="/account/password" method="post" class="auth-form">
+        <div class="field-group">
+          <label class="field-label">Current Password</label>
+          <input class="field-input" type="password" name="currentPassword"
+                 placeholder="••••••••" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">
+            New Password <span class="field-hint">(min 8 characters)</span>
+          </label>
+          <input class="field-input" type="password" name="newPassword"
+                 placeholder="••••••••" required minlength="8" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Confirm New Password</label>
+          <input class="field-input" type="password" name="confirmNewPassword"
+                 placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="auth-btn">Update Password</button>
+      </form>
+    </div>
+    <% } %>
+
+    <!-- Navigation -->
+    <div class="account-actions">
+      <a href="/" class="account-back-btn">← Back to Tasks</a>
+      <form action="/logout" method="post">
+        <button type="submit" class="logout-btn">Sign Out</button>
+      </form>
+    </div>
+
+    <!-- Danger zone -->
+    <div class="danger-zone">
+      <h2 class="danger-title">Danger Zone</h2>
+      <p class="danger-desc">
+        Permanently delete your account and all your tasks. This cannot be undone.
+      </p>
+      <form action="/account/delete" method="post"
+            onsubmit="return confirm('Delete your account and ALL tasks permanently? This cannot be undone.')">
+        <button type="submit" class="danger-btn">Delete My Account</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
